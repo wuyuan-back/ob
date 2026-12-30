@@ -43,5 +43,20 @@ TCP 采用三次握手，是为了同步双方的初始序号，确认双向通�
 A发送FIN，仅代表A不发送新的应用数据，不意味着B完成
 所以两个方向，需要分别关闭
 ## 四次挥手的完整过程
-![[Pasted image 20261230163635.png]]
-![[Pasted image 20261230163655.png]]![[Pasted image 20261230163656.png]]
+![[Screenshot_20261230_163817_com_openai_chatgpt_MainActivity.jpg]]
+
+## 各个状态的含义
+![[Pasted image 20261230164013.png]]
+## 容易混淆的四个状态
+![[Pasted image 20261230164105.png]]
+# 四、TIME_WAIT 与2MSL
+## 什么是MSL
+MSL（Maximum Segment Lifetime）是 TCP 报文段在网络中允许存在的最大生存时间。
+## 为什么不能发送完最后的ACK就立即关闭
+原因一：保证最后一个 ACK 丢失后仍然能够重新确认。
+如果丢失而A关闭，那么B会无法关闭
+原因二：防止旧连接的报文干扰新连接。
+网络中存在旧连接的报文，干扰新的TCP连接
+注：进入TIME_WAIT的通常是主动关闭方
+
+# 五、序号
