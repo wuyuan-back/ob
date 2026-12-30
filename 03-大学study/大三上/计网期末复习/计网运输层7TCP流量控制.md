@@ -53,3 +53,18 @@ rwnd = 2000
 
 # 六、零窗口与持续计时
 rwnd = 0
+![[Pasted image 20261230173120.png]]
+## 持续计时器
+**发送方**收到零窗口通告后，启动持续计时机制。当计时器到期时，发送零窗口探测报文（Zero Window Probe），促使接收方重新通告当前窗口。
+![[Pasted image 20261230173229.png]]
+# 七、流量控制与拥塞控制的共同限制
+rwnd：接收窗口
+cwnd：拥塞窗口
+
+有效发送窗口 = min(rwnd, cwnd)
+
+剩余可发送量
+= max(0, 有效发送窗口 - 在途未确认数据量)
+
+# 八、流量控制计算例题
+![[Screenshot_20261230_173454_com_openai_chatgpt_MainActivity.jpg]]
