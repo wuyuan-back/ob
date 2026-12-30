@@ -111,4 +111,22 @@ cookie可以辅助，但是HTTP协议本身仍然是无状态
 Web缓存（Web Cache）将之前获取过的Web资源保存起来，从而减少重复访问源服务器。
 Web缓存的主要优点是降低响应时延、减少网络流量、减轻源服务器负载。
 ## 条件GET
+缓存中可能保存了旧版本的资源，因此需要判断服务器上的资源是否已经更新。
+GET /index.html HTTP/1.1
+Host: www.example.com
+If-Modified-Since: Wed, 23 Dec 2026 10:00:00 GMT
 
+未修改返回304，已修改返回200，并且返回更新后的资源
+
+## DNS缓存与Web缓存的区别
+![[Pasted image 20261230204146.png]]
+# 八、HTTP综合计算
+## 例1：DNS与不同HTTP连接方式
+DNS解析时延 = 40 ms
+Web服务器RTT = 30 ms
+HTML基本文件 = 1个
+HTML引用图片 = 6张
+最大并行连接数 = 3
+
+## 例2：Web缓存平均响应时延
+和DNS缓存平均响应时延类似
