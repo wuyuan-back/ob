@@ -63,4 +63,12 @@ cwnd = ssthresh
 呈现锯齿状变化曲线
 
 # 十一、TCP Tahoe 与 TCP Reno 的区别
-![[Pasted image 20261230180642.png]]
+![[Pasted image 20261230180702.png]]
+判断曲线的核心方法：
+指数增长：慢开始
+
+线性增长：拥塞避免
+
+窗口下降到约一半：三个重复ACK
+
+窗口下降到1：超时
