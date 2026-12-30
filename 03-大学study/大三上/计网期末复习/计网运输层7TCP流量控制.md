@@ -68,3 +68,7 @@ cwnd：拥塞窗口
 
 # 八、流量控制计算例题
 ![[Screenshot_20261230_173454_com_openai_chatgpt_MainActivity.jpg]]
+
+
+# 课后练习
+![[Pasted image 20261230174436.png]]
